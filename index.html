@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือวางแผนไหว้บ้านและไหว้รถ รับปีใหม่ 2570</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Sarabun & Noto Serif Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            crimson: '#8B2635',
+            crimsonDark: '#6B1C28',
+            gold: '#C5A059',
+            goldLight: '#F3EBD8',
+            charcoal: '#2C2A29',
+            muted: '#6E6864',
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'sans-serif'],
+            serif: ['"Noto Serif Thai"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #2C2A29;
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    /* Custom subtle border pattern */
+    .auspicious-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E8E0D0;
+      box-shadow: 0 2px 10px rgba(44, 42, 41, 0.03);
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Print Styles for clean A4 output */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        font-size: 10pt;
+        line-height: 1.45;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .container-main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .auspicious-card {
+        box-shadow: none !important;
+        border: 1px solid #D6CBB8 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      /* Ensure checklist checkboxes print cleanly */
+      input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #8B2635;
+        border-radius: 3px;
+        display: inline-block;
+        position: relative;
+        background: #fff;
+      }
+      input[type="checkbox"]:checked::after {
+        content: '✓';
+        font-size: 11px;
+        font-weight: bold;
+        color: #8B2635;
+        position: absolute;
+        top: -3px;
+        left: 1px;
+      }
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-goldLight selection:text-crimson">
+
+  <!-- Sticky Action Bar (Hidden in Print) -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-gold/30 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">๒๕๗๐</span>
+        <span class="font-serif font-semibold text-crimson text-sm sm:text-base hidden sm:inline">คู่มือไหว้บ้าน &amp; ไหว้รถ ปีใหม่ 2570</span>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <button onclick="resetChecklist()" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-gold/60 text-charcoal hover:bg-goldLight transition cursor-pointer">
+          รีเซ็ตเช็กลิสต์
+        </button>
+        <button onclick="window.print()" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-lg bg-crimson text-white hover:bg-crimsonDark transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          พิมพ์เอกสาร / บันทึกเป็น PDF
+        </button>
+      </div>
+    </div>
+    <!-- Quick Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 pb-2 overflow-x-auto">
+      <div class="flex items-center gap-1.5 min-w-max text-xs sm:text-sm">
+        <a href="#schedule" class="px-3 py-1 rounded-full hover:bg-goldLight text-muted hover:text-crimson transition">ฤกษ์เวลา &amp; สีเสื้อ</a>
+        <a href="#diagram" class="px-3 py-1 rounded-full hover:bg-goldLight text-muted hover:text-crimson transition">ผังโต๊ะไหว้</a>
+        <a href="#steps" class="px-3 py-1 rounded-full hover:bg-goldLight text-muted hover:text-crimson transition">ลำดับขั้นตอน</a>
+        <a href="#checklist" class="px-3 py-1 rounded-full hover:bg-goldLight text-muted hover:text-crimson transition">เช็กลิสต์</a>
+        <a href="#prayers" class="px-3 py-1 rounded-full hover:bg-goldLight text-muted hover:text-crimson transition">บทสวด &amp; คำอธิษฐาน</a>
+        <a href="#budget" class="px-3 py-1 rounded-full hover:bg-goldLight text-muted hover:text-crimson transition">งบประมาณ</a>
+        <a href="#tips" class="px-3 py-1 rounded-full hover:bg-goldLight text-muted hover:text-crimson transition">ข้อควรระวัง</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container-main max-w-5xl mx-auto px-4 py-8 sm:py-10 space-y-10">
+
+    <!-- Hero Title Banner -->
+    <section class="text-center border-b-2 border-crimson pb-6 print-avoid-break">
+      <p class="text-xs sm:text-sm font-semibold tracking-wider text-gold uppercase mb-2">Auspicious Minimalist Guide • สำหรับพิมพ์และเก็บไว้ใช้งาน</p>
+      <h1 class="font-serif text-2xl sm:text-4xl font-bold text-crimson mb-3 leading-snug">
+        คู่มือวางแผนไหว้บ้านและไหว้รถ<br class="sm:hidden"> รับปีใหม่ 2570
+      </h1>
+      <p class="text-sm sm:text-base text-muted">
+        วันศุกร์ที่ 1 มกราคม 2570 (แรม 8 ค่ำ เดือนอ้าย • ตรงกับวันพระ)
+      </p>
+      <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldLight/70 border border-gold/40 text-xs sm:text-sm text-charcoal">
+        <span>✨ เริ่มต้นด้วยจิตใจบริสุทธิ์ สะอาด สงบ เพื่อเปิดรับสิริมงคลตลอดปี</span>
+      </div>
+    </section>
+
+    <!-- Section 1: Schedule & Lucky Colors -->
+    <section id="schedule" class="space-y-5 print-avoid-break">
+      <div class="flex items-center gap-2.5 border-b border-gold/40 pb-2">
+        <span class="w-7 h-7 rounded-md bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">1</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-crimson">กำหนดการฤกษ์เวลา &amp; สีเสื้อมงคล</h2>
+      </div>
+
+      <!-- Visual Timeline -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="auspicious-card rounded-xl p-5 border-t-4 border-t-gold">
+          <div class="text-xs font-semibold text-gold uppercase tracking-wide mb-1">ช่วงที่ 1 • เช้าตรู่</div>
+          <div class="font-serif text-lg font-bold text-crimson mb-2">06:00 – 07:00 น.</div>
+          <h3 class="font-semibold text-charcoal mb-1">ทำบุญตักบาตรเช้าวันพระ</h3>
+          <p class="text-sm text-muted">เตรียมข้าวสวย กับข้าว ขนมมงคล และน้ำดื่ม ใส่บาตรหน้าหมู่บ้านหรือวัดใกล้บ้าน พร้อมกรวดน้ำอุทิศส่วนกุศล</p>
+        </div>
+
+        <div class="auspicious-card rounded-xl p-5 border-t-4 border-t-crimson">
+          <div class="text-xs font-semibold text-crimson uppercase tracking-wide mb-1">ช่วงที่ 2 • รับแสงแดดใหม่</div>
+          <div class="font-serif text-lg font-bold text-crimson mb-2">07:09 – 08:29 น.</div>
+          <h3 class="font-semibold text-charcoal mb-1">ไหว้พระ &amp; เจ้าที่ประจำบ้าน</h3>
+          <p class="text-sm text-muted">ไหว้พระในบ้าน (ธูป 3 ดอก) จากนั้นไหว้ศาลพระภูมิ (9 ดอก) หรือศาลตายาย/เจ้าที่หน้าบ้าน (5 ดอก)</p>
+        </div>
+
+        <div class="auspicious-card rounded-xl p-5 border-t-4 border-t-gold">
+          <div class="text-xs font-semibold text-gold uppercase tracking-wide mb-1">ช่วงที่ 3 • ช่วงสาย</div>
+          <div class="font-serif text-lg font-bold text-crimson mb-2">09:09 – 10:39 น.</div>
+          <h3 class="font-semibold text-charcoal mb-1">ไหว้แม่ย่านางรถ</h3>
+          <p class="text-sm text-muted">ไหว้รถยนต์และมอเตอร์ไซค์ (ธูป 9 หรือ 5 ดอก) *ควรทำพิธีทั้งหมดให้เสร็จสิ้นก่อนเวลา 12:00 น.*</p>
+        </div>
+      </div>
+
+      <!-- Lucky Shirt Colors Table -->
+      <div class="auspicious-card rounded-xl overflow-hidden">
+        <div class="bg-goldLight/60 px-5 py-3 border-b border-gold/30 flex items-center justify-between">
+          <h3 class="font-serif font-semibold text-crimson text-base">สีเสื้อมงคลประจำวันศุกร์ (1 มกราคม 2570)</h3>
+          <span class="text-xs text-muted">เน้นชุดสุภาพ สะอาดตา</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-ivory border-b border-gold/30 text-charcoal">
+                <th class="py-3 px-4 font-semibold w-2/5">ด้านที่ต้องการเสริม</th>
+                <th class="py-3 px-4 font-semibold">โทนสีแนะนำ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gold/20">
+              <tr>
+                <td class="py-3 px-4 font-medium">การงาน ความก้าวหน้า</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-sky-400 border border-black/10"></span>ฟ้า</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-white border border-gray-300"></span>ขาว</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-yellow-300 border border-black/10"></span>เหลือง</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-[#F5F0DC] border border-gray-300"></span>ครีม</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">การเงิน โชคลาภ</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-emerald-500 border border-black/10"></span>เขียว</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-pink-300 border border-black/10"></span>ชมพู</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">เมตตา แคล้วคลาด ผู้ใหญ่อุปถัมภ์</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-orange-400 border border-black/10"></span>ส้ม</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-[#C4A484] border border-black/10"></span>น้ำตาลอ่อน</span>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-red-50/40">
+                <td class="py-3 px-4 font-medium text-crimson">สีที่ควรเลี่ยง (กาลกิณีวันศุกร์)</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center gap-3 text-muted">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-neutral-900 border border-black/10"></span>ดำ</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-gray-600 border border-black/10"></span>เทาเข้ม</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-purple-900 border border-black/10"></span>ม่วงเข้ม</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-[#4A3219] border border-black/10"></span>น้ำตาลเข้ม</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Offering Table Diagram -->
+    <section id="diagram" class="space-y-4 print-avoid-break">
+      <div class="flex items-center gap-2.5 border-b border-gold/40 pb-2">
+        <span class="w-7 h-7 rounded-md bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">2</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-crimson">ผังการจัดวางโต๊ะไหว้แบบ 3 แถว</h2>
+      </div>
+
+      <div class="auspicious-card rounded-2xl p-5 sm:p-7">
+        <div class="text-center mb-5">
+          <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-crimson bg-goldLight/60 px-4 py-1.5 rounded-full border border-gold/40">
+            <span>↑ ทิศทาง: หันหน้าเข้าหาตัวบ้าน / หน้ารถยนต์</span>
+          </div>
+        </div>
+
+        <!-- Visual 3-Row Top-Down Diagram -->
+        <div class="max-w-3xl mx-auto border-2 border-gold rounded-xl bg-ivory p-4 sm:p-6 space-y-5 relative">
+          <!-- Row 1 -->
+          <div class="flex flex-col sm:flex-row items-center gap-3">
+            <div class="sm:w-32 shrink-0 text-center sm:text-left">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-crimson text-white text-xs font-semibold mb-1">แถวที่ 1</span>
+              <p class="text-xs text-muted leading-tight">ด้านในสุด<br>(ใกล้ตัวบ้าน / หน้ารถ)</p>
+            </div>
+            <div class="flex-1 w-full bg-white rounded-xl border border-gold/40 p-4 flex items-center justify-around gap-2">
+              <div class="text-center">
+                <div class="text-2xl sm:text-3xl mb-1">🌼</div>
+                <div class="text-xs font-medium text-charcoal">พวงมาลัย</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl sm:text-3xl mb-1">🕯️</div>
+                <div class="text-xs font-medium text-charcoal">เทียนเล่มที่ 1</div>
+              </div>
+              <div class="text-center px-3 py-1.5 rounded-lg bg-goldLight/50 border border-gold/40">
+                <div class="text-2xl sm:text-3xl mb-1">🏺</div>
+                <div class="text-xs font-bold text-crimson">กระถางธูป</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl sm:text-3xl mb-1">🕯️</div>
+                <div class="text-xs font-medium text-charcoal">เทียนเล่มที่ 2</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl sm:text-3xl mb-1">🌼</div>
+                <div class="text-xs font-medium text-charcoal">พวงมาลัย</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="flex flex-col sm:flex-row items-center gap-3">
+            <div class="sm:w-32 shrink-0 text-center sm:text-left">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-gold text-white text-xs font-semibold mb-1">แถวที่ 2</span>
+              <p class="text-xs text-muted leading-tight">แถวกลาง<br>(ของไหว้หลัก)</p>
+            </div>
+            <div class="flex-1 w-full bg-white rounded-xl border border-gold/40 p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="p-2 rounded-lg bg-ivory border border-gold/20">
+                <div class="text-2xl mb-1">🍚</div>
+                <div class="text-xs font-semibold text-charcoal">ข้าวสวย 1 ถ้วย</div>
+              </div>
+              <div class="p-2 rounded-lg bg-ivory border border-gold/20">
+                <div class="text-2xl mb-1">🥚</div>
+                <div class="text-xs font-semibold text-charcoal">ไข่ต้ม / อาหารคาว</div>
+              </div>
+              <div class="p-2 rounded-lg bg-goldLight/40 border border-gold/40">
+                <div class="text-2xl mb-1">🍊🍌🍎</div>
+                <div class="text-xs font-bold text-crimson">ผลไม้มงคล 5 อย่าง</div>
+                <div class="text-[10px] text-muted">กล้วย ส้ม แอปเปิล องุ่น สับปะรด</div>
+              </div>
+              <div class="p-2 rounded-lg bg-ivory border border-gold/20">
+                <div class="text-2xl mb-1">🥮</div>
+                <div class="text-xs font-semibold text-charcoal">ขนมไทยมงคล</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="flex flex-col sm:flex-row items-center gap-3">
+            <div class="sm:w-32 shrink-0 text-center sm:text-left">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-charcoal text-white text-xs font-semibold mb-1">แถวที่ 3</span>
+              <p class="text-xs text-muted leading-tight">ด้านนอกสุด<br>(ใกล้ผู้ไหว้)</p>
+            </div>
+            <div class="flex-1 w-full bg-white rounded-xl border border-gold/40 p-4 flex flex-wrap items-center justify-around gap-4 text-center">
+              <div>
+                <div class="text-2xl mb-1">🥛</div>
+                <div class="text-xs font-medium text-charcoal">น้ำเปล่า</div>
+              </div>
+              <div>
+                <div class="text-2xl mb-1">🥤</div>
+                <div class="text-xs font-medium text-charcoal">น้ำแดง</div>
+              </div>
+              <div>
+                <div class="text-2xl mb-1">🍵</div>
+                <div class="text-xs font-medium text-charcoal">น้ำชา</div>
+              </div>
+              <div class="px-3 py-1 rounded-lg bg-ivory border border-gold/30">
+                <div class="text-2xl mb-1">🌿</div>
+                <div class="text-xs font-medium text-charcoal">หมากพลู <span class="text-[10px] text-muted">(ชุดรถ)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 text-xs text-muted">
+          ↓ ตำแหน่งยืนของผู้ไหว้ (หันหน้าเข้าหาโต๊ะไหว้ บ้าน หรือรถยนต์)
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Step-by-Step Guide -->
+    <section id="steps" class="space-y-4 print-break-before">
+      <div class="flex items-center gap-2.5 border-b border-gold/40 pb-2">
+        <span class="w-7 h-7 rounded-md bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">3</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-crimson">ลำดับขั้นตอนการจัดพิธีแบบเจาะลึก</h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Step 1 -->
+        <div class="auspicious-card rounded-xl p-4 sm:p-5 flex gap-4 items-start">
+          <div class="w-9 h-9 rounded-full bg-goldLight text-crimson border border-gold flex items-center justify-center font-serif font-bold shrink-0">1</div>
+          <div>
+            <h3 class="font-serif font-semibold text-base text-crimson mb-1">เตรียมความพร้อม (ก่อนเริ่มพิธี)</h3>
+            <p class="text-sm text-charcoal leading-relaxed">ทำความสะอาดบ้าน หิ้งพระ ศาล และล้างรถให้สะอาดเรียบร้อย นำขยะออกจากบ้านและรถ จากนั้น<strong>เปิดประตูหน้าบ้าน หน้าต่าง</strong> เพื่อรับแสงแดดใหม่ ส่วนรถยนต์ให้<strong>เปิดประตูทั้ง 4 บาน และเปิดฝากระโปรงหน้า</strong> (หากมีมอเตอร์ไซค์ให้นำมาจอดเรียงไว้ใกล้ๆ กัน)</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="auspicious-card rounded-xl p-4 sm:p-5 flex gap-4 items-start">
+          <div class="w-9 h-9 rounded-full bg-goldLight text-crimson border border-gold flex items-center justify-center font-serif font-bold shrink-0">2</div>
+          <div>
+            <h3 class="font-serif font-semibold text-base text-crimson mb-1">จัดวางของไหว้บนโต๊ะ</h3>
+            <p class="text-sm text-charcoal leading-relaxed">ปูผ้าสีสะอาดบนโต๊ะ ตั้งโต๊ะชุดไหว้บ้านให้หันหน้าเข้าหาตัวบ้าน (หรือหน้าศาล) และตั้งโต๊ะชุดไหว้รถไว้หน้ารถห่างจากกันชนหน้าประมาณ 1–2 เมตร จัดเรียงของไหว้จาก<strong>ด้านในสุดออกมาด้านนอก</strong> ตามผัง 3 แถวในหัวข้อที่ 2</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="auspicious-card rounded-xl p-4 sm:p-5 flex gap-4 items-start">
+          <div class="w-9 h-9 rounded-full bg-goldLight text-crimson border border-gold flex items-center justify-center font-serif font-bold shrink-0">3</div>
+          <div>
+            <h3 class="font-serif font-semibold text-base text-crimson mb-1">ลำดับการจุดธูปและกล่าวคำบูชา</h3>
+            <ul class="text-sm text-charcoal space-y-1.5 list-disc list-inside mt-1">
+              <li><strong>ไหว้พระในบ้าน (3 ดอก):</strong> จุดเทียน 1 คู่และธูป 3 ดอก ขอพรให้บ้านร่มเย็นเป็นสุข</li>
+              <li><strong>ไหว้ศาลพระภูมิ (9 ดอก) / เจ้าที่ (5 ดอก):</strong> ตั้งนะโม 3 จบ กล่าวคำบูชาและขอพร แล้วปักธูปลงกระถาง</li>
+              <li><strong>ไหว้แม่ย่านางรถ (9 หรือ 5 ดอก):</strong> คล้องพวงมาลัยที่พวงมาลัย/กระจกมองหลัง (มอเตอร์ไซค์คล้องแฮนด์หรือกระจก) กล่าวคำบูชาพร้อม<strong>ระบุเลขทะเบียนรถทุกคัน</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="auspicious-card rounded-xl p-4 sm:p-5 flex gap-4 items-start">
+          <div class="w-9 h-9 rounded-full bg-goldLight text-crimson border border-gold flex items-center justify-center font-serif font-bold shrink-0">4</div>
+          <div>
+            <h3 class="font-serif font-semibold text-base text-crimson mb-1">ช่วงรอธูปหมดดอก (ประมาณ 20–30 นาที)</h3>
+            <p class="text-sm text-charcoal leading-relaxed">ปล่อยให้ธูปไหม้จนหมดดอกเองโดย<strong>ห้ามเป่าหรือดับก่อนเวลา</strong> คอยดูแลความปลอดภัยของเทียน และ<strong>ห้ามสตาร์ทรถ</strong>หรือเคลื่อนย้ายรถจนกว่าจะเสร็จพิธีลาของไหว้</p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="auspicious-card rounded-xl p-4 sm:p-5 flex gap-4 items-start">
+          <div class="w-9 h-9 rounded-full bg-goldLight text-crimson border border-gold flex items-center justify-center font-serif font-bold shrink-0">5</div>
+          <div>
+            <h3 class="font-serif font-semibold text-base text-crimson mb-1">ลาของไหว้และปิดพิธี</h3>
+            <p class="text-sm text-charcoal leading-relaxed">เมื่อธูปหมดดอกแล้ว ให้ตั้งนะโม 3 จบ กล่าวคำลาของไหว้ ยกผลไม้ ขนม และอาหารมาแบ่งกันรับประทานในครอบครัวเพื่อความเป็นสิริมงคล จากนั้นปิดประตูรถ สตาร์ทรถ และ<strong>บีบแตรเบาๆ 3 ครั้ง</strong> เพื่อเอาฤกษ์เอาชัยให้เดินทางปลอดภัยตลอดปี</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Checklist -->
+    <section id="checklist" class="space-y-4 print-avoid-break">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-gold/40 pb-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-md bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">4</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-crimson">เช็กลิสต์เตรียมของไหว้บ้านและไหว้รถ</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-crimson" id="progress-text">เสร็จแล้ว 0 / 13 รายการ</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-goldLight rounded-full overflow-hidden border border-gold/30 no-print">
+        <div id="progress-bar" class="h-full bg-crimson transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Filter Tabs (Hidden in Print so all items show) -->
+      <div class="flex flex-wrap gap-2 no-print" id="checklist-tabs">
+        <button onclick="filterChecklist('all')" data-tab="all" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-crimson text-white transition cursor-pointer">ทั้งหมด (13)</button>
+        <button onclick="filterChecklist('house')" data-tab="house" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-gold/40 text-charcoal hover:bg-goldLight transition cursor-pointer">ของไหว้บ้าน / เจ้าที่ (5)</button>
+        <button onclick="filterChecklist('car')" data-tab="car" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-gold/40 text-charcoal hover:bg-goldLight transition cursor-pointer">ของไหว้รถ / แม่ย่านาง (5)</button>
+        <button onclick="filterChecklist('equip')" data-tab="equip" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-gold/40 text-charcoal hover:bg-goldLight transition cursor-pointer">อุปกรณ์ประกอบพิธี (3)</button>
+      </div>
+
+      <!-- Checklist Items Container -->
+      <div class="auspicious-card rounded-xl divide-y divide-gold/20" id="checklist-container">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Section 5: Prayers & Chants -->
+    <section id="prayers" class="space-y-4 print-break-before">
+      <div class="flex items-center gap-2.5 border-b border-gold/40 pb-2">
+        <span class="w-7 h-7 rounded-md bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">5</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-crimson">บทสวด คำกล่าวบูชา คำอธิษฐาน และคำลาของไหว้</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Prayer 1: House -->
+        <div class="auspicious-card rounded-xl p-5 border-l-4 border-l-crimson">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-serif font-bold text-crimson text-base sm:text-lg">1. คำกล่าวไหว้บ้าน / เจ้าที่</h3>
+              <p class="text-xs text-muted">ปักธูป 5 ดอกสำหรับเจ้าที่ หรือ 9 ดอกสำหรับศาลพระภูมิ</p>
+            </div>
+            <button onclick="copyText('prayer-house', this)" class="no-print px-3 py-1.5 rounded-lg text-xs font-medium border border-gold/60 text-charcoal hover:bg-goldLight transition shrink-0 cursor-pointer">คัดลอก</button>
+          </div>
+          <div id="prayer-house" class="text-sm sm:text-base text-charcoal space-y-2 leading-relaxed">
+            <p class="font-semibold text-crimson">ตั้งนะโม 3 จบ: นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ (3 จบ)</p>
+            <p>“ข้าพเจ้า <span class="underline decoration-dotted text-crimson font-medium">[ชื่อ-นามสกุล]</span> และคนในครอบครัว ขอน้อมถวายเครื่องสักการะ ผลไม้ และอาหารมงคลเหล่านี้ แด่พระภูมิเจ้าที่ เจ้ากรุงพาลี และสิ่งศักดิ์สิทธิ์ที่ปกปักรักษาบ้านหลังนี้ เนื่องในวาระดิถีขึ้นปีใหม่ พุทธศักราช 2570</p>
+            <p>ขอพระภูมิเจ้าที่และสิ่งศักดิ์สิทธิ์ทั้งหลาย โปรดรับเครื่องสังเวยเหล่านี้ และโปรดอวยพรให้ข้าพเจ้าและคนในครอบครัวทุกคน ประสบแต่ความสุข ความเจริญรุ่งเรือง สุขภาพร่างกายแข็งแรง ปราศจากโรคภัยไข้เจ็บและอันตรายทั้งปวง การงานราบรื่น มั่นคง กิจการค้าขายรุ่งเรือง มีโชคลาภ เงินทองไหลมาเทมา บ้านหลังนี้ร่มเย็นเป็นสุขตลอดทั้งปีใหม่นี้ด้วยเทอญ”</p>
+          </div>
+        </div>
+
+        <!-- Prayer 2: Car -->
+        <div class="auspicious-card rounded-xl p-5 border-l-4 border-l-gold">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-serif font-bold text-crimson text-base sm:text-lg">2. คำกล่าวไหว้แม่ย่านางรถ (รถยนต์และมอเตอร์ไซค์)</h3>
+              <p class="text-xs text-muted">ปักธูป 9 ดอก หรือ 5 ดอก</p>
+            </div>
+            <button onclick="copyText('prayer-car', this)" class="no-print px-3 py-1.5 rounded-lg text-xs font-medium border border-gold/60 text-charcoal hover:bg-goldLight transition shrink-0 cursor-pointer">คัดลอก</button>
+          </div>
+          <div id="prayer-car" class="text-sm sm:text-base text-charcoal space-y-2 leading-relaxed">
+            <p class="font-semibold text-crimson">ตั้งนะโม 3 จบ: นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ (3 จบ)</p>
+            <p class="font-medium text-charcoal">สุทินนัง วัตถุทานัง อาสะวะ ขะยาวะหัง โหตุ<br>ทุติยัมปิ สุทินนัง วัตถุทานัง อาสะวะ ขะยาวะหัง โหตุ<br>ตะติยัมปิ สุทินนัง วัตถุทานัง อาสะวะ ขะยาวะหัง โหตุ</p>
+            <p>“ลูกขอถวายสิ่งของเหล่านี้แก่แม่ย่านางรถ <span class="underline decoration-dotted text-crimson font-medium">[ระบุเลขทะเบียนรถ เช่น รถยนต์ทะเบียน... / มอเตอร์ไซค์ทะเบียน...]</span> ขอแม่ย่านางรถจงรับซึ่งสิ่งของเหล่านี้ และโปรดคุ้มครอง ปกปักรักษา ให้ลูกและผู้โดยสารเดินทางไปไหนมาไหนแคล้วคลาดปลอดภัย ปราศจากอุบัติเหตุและอันตรายทั้งปวง จะขับไปใกล้หรือไกลก็ขอให้ราบรื่น ไม่มีปัญหาติดขัด ไม่เจ็บไม่จน พบเจอแต่กัลยาณมิตร ทำมาหากินคล่องตัว มีโชคมีลาภ เงินทองไหลมาเทมาตลอดปี 2570 นี้ด้วยเทอญ”</p>
+          </div>
+        </div>
+
+        <!-- Prayer 3 & 4 in 2 columns -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="auspicious-card rounded-xl p-5 border-l-4 border-l-crimson">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="font-serif font-bold text-crimson text-base">3. คำลาของไหว้</h3>
+              <button onclick="copyText('prayer-la', this)" class="no-print px-2.5 py-1 rounded-lg text-xs font-medium border border-gold/60 text-charcoal hover:bg-goldLight transition shrink-0 cursor-pointer">คัดลอก</button>
+            </div>
+            <div id="prayer-la" class="text-sm text-charcoal space-y-1.5 leading-relaxed">
+              <p class="text-xs font-semibold text-crimson">ตั้งนะโม 3 จบ (กล่าวเมื่อธูปหมดดอกแล้ว)</p>
+              <p class="font-semibold text-base">“พุทธัง ลา ธัมมัง ลา สังฆัง ลา<br>เสสัง มังคะลัง ยาจามิ”</p>
+              <p class="text-xs text-muted">ใช้กล่าวร่วมกันได้ทั้งชุดไหว้เจ้าที่และแม่ย่านางรถ</p>
+            </div>
+          </div>
+
+          <div class="auspicious-card rounded-xl p-5 border-l-4 border-l-gold">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="font-serif font-bold text-crimson text-base">4. คำอธิษฐานตักบาตรเช้าวันพระ</h3>
+              <button onclick="copyText('prayer-alm', this)" class="no-print px-2.5 py-1 rounded-lg text-xs font-medium border border-gold/60 text-charcoal hover:bg-goldLight transition shrink-0 cursor-pointer">คัดลอก</button>
+            </div>
+            <div id="prayer-alm" class="text-sm text-charcoal space-y-1.5 leading-relaxed">
+              <p class="text-xs font-semibold text-crimson">ตั้งนะโม 3 จบ (ยกขันข้าวขึ้นระดับหน้าผาก)</p>
+              <p>“สุทินนัง วะตะ เม ทานัง อาสะวะ ขะยาวะหัง โหตุ<br>ขอทานนี้จงเป็นไปเพื่อความสุข ความเจริญรุ่งเรือง สุขภาพแข็งแรง ปราศจากโรคภัยไข้เจ็บแก่ข้าพเจ้าและครอบครัวตลอดปี 2570 ด้วยเทอญ”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Budget Table -->
+    <section id="budget" class="space-y-4 print-avoid-break">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/40 pb-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-md bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">6</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-crimson">ตารางวางแผนงบประมาณแบบประหยัด</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-goldLight text-crimson text-xs font-bold border border-gold/40">งบรวมไม่เกิน 500 บาท (~380–450 บาท)</span>
+      </div>
+
+      <div class="auspicious-card rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-crimson text-white">
+                <th class="py-2.5 px-3 font-semibold">หมวดหมู่</th>
+                <th class="py-2.5 px-3 font-semibold">รายการที่ต้องซื้อ</th>
+                <th class="py-2.5 px-3 font-semibold text-center">ปริมาณ</th>
+                <th class="py-2.5 px-3 font-semibold text-right">ราคาประมาณ</th>
+                <th class="py-2.5 px-3 font-semibold">วิธีแบ่งจัด 2 ชุด (บ้าน / รถ)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gold/20 text-xs sm:text-sm">
+              <tr>
+                <td class="py-2.5 px-3 font-medium text-crimson" rowspan="5">ผลไม้มงคล<br>5 อย่าง</td>
+                <td class="py-2.5 px-3">กล้วยน้ำว้าสุก (หวีสวยๆ)</td>
+                <td class="py-2.5 px-3 text-center">1 หวี</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">35 – 45 บ.</td>
+                <td class="py-2.5 px-3">รถ 1 หวี (หรือตัดแบ่งบ้าน/รถ)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">ส้มสีทอง / สายน้ำผึ้ง</td>
+                <td class="py-2.5 px-3 text-center">1 กก.</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">60 – 80 บ.</td>
+                <td class="py-2.5 px-3">บ้าน 5 ลูก / รถ 4 ลูก</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">แอปเปิลแดง</td>
+                <td class="py-2.5 px-3 text-center">2–4 ลูก</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">40 – 60 บ.</td>
+                <td class="py-2.5 px-3">บ้าน 2 ลูก / รถ 1–2 ลูก</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">องุ่นแดงไร้เมล็ด</td>
+                <td class="py-2.5 px-3 text-center">1 แพ็กเล็ก</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">50 – 70 บ.</td>
+                <td class="py-2.5 px-3">แบ่งบ้าน 1 พวง / รถ 1 พวง</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">สับปะรด (ลูกเล็ก)</td>
+                <td class="py-2.5 px-3 text-center">1–2 ลูก</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">30 – 50 บ.</td>
+                <td class="py-2.5 px-3">บ้าน 1 ลูก / รถ 1 ลูก</td>
+              </tr>
+              <tr class="bg-ivory/60">
+                <td class="py-2.5 px-3 font-medium text-crimson">ขนมมงคล</td>
+                <td class="py-2.5 px-3">ขนมถ้วยฟู / สาลี่ / เปี๊ยะ</td>
+                <td class="py-2.5 px-3 text-center">1–2 กล่อง</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">40 – 60 บ.</td>
+                <td class="py-2.5 px-3">แบ่งชุดละ 2–4 ชิ้น</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-medium text-crimson" rowspan="2">เครื่องดื่ม &amp;<br>ของคาว</td>
+                <td class="py-2.5 px-3">น้ำแดงขวดเล็ก + น้ำเปล่า</td>
+                <td class="py-2.5 px-3 text-center">อย่างละ 1</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">45 – 55 บ.</td>
+                <td class="py-2.5 px-3">รินใส่แก้วถวายทั้งบ้านและรถ</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">ไข่ต้ม (หรือไก่ต้มชิ้น)</td>
+                <td class="py-2.5 px-3 text-center">3–5 ฟอง</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">30 – 50 บ.</td>
+                <td class="py-2.5 px-3">ชุดบ้าน คู่ข้าวสวยที่หุงเอง</td>
+              </tr>
+              <tr class="bg-ivory/60">
+                <td class="py-2.5 px-3 font-medium text-crimson" rowspan="2">ดอกไม้ &amp;<br>ธูปเทียน</td>
+                <td class="py-2.5 px-3">พวงมาลัยดอกดาวเรือง</td>
+                <td class="py-2.5 px-3 text-center">3–4 พวง</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">40 – 60 บ.</td>
+                <td class="py-2.5 px-3">บ้าน 2 พวง / รถ 1–2 พวง</td>
+              </tr>
+              <tr class="bg-ivory/60">
+                <td class="py-2.5 px-3">ชุดธูปเทียน (ห่อเล็ก)</td>
+                <td class="py-2.5 px-3 text-center">1 ห่อ</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">15 – 20 บ.</td>
+                <td class="py-2.5 px-3">ใช้จุดไหว้ทั้งบ้านและรถ</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-goldLight/70 font-bold text-crimson border-t border-gold">
+                <td class="py-2.5 px-3" colspan="3">รวมงบประมาณโดยประมาณ</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">380 – 450 บ.</td>
+                <td class="py-2.5 px-3 text-xs font-normal text-charcoal">ประหยัดและของไม่เหลือทิ้ง</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Saving Tips -->
+      <div class="rounded-xl bg-goldLight/40 border border-gold/40 p-4 text-xs sm:text-sm text-charcoal">
+        <strong class="text-crimson font-serif">💡 เคล็ดลับประหยัดงบ:</strong>
+        1. ใช้จานกระเบื้องหรือถาดสแตนเลสที่มีในครัวแทนการซื้อถาดฟอยล์ใหม่ •
+        2. ทำกับข้าวง่ายๆ เอง (เช่น ไข่ต้ม 3 ฟอง + ข้าวสวยหุงเอง) •
+        3. หากมีรถหลายคัน ให้จอดเรียงใกล้กันแล้วตั้งโต๊ะไหว้แม่ย่านางรวมกันตรงกลางชุดเดียว จากนั้นนำพวงมาลัยไปคล้องแยกที่รถแต่ละคัน
+      </div>
+    </section>
+
+    <!-- Section 7: Cautions & Tips -->
+    <section id="tips" class="space-y-4 print-avoid-break">
+      <div class="flex items-center gap-2.5 border-b border-gold/40 pb-2">
+        <span class="w-7 h-7 rounded-md bg-crimson text-white flex items-center justify-center font-serif font-bold text-sm">7</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-crimson">ข้อควรระวังเล็กน้อย</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Fruits to Avoid -->
+        <div class="auspicious-card rounded-xl p-5 border-t-4 border-t-crimson">
+          <h3 class="font-serif font-bold text-crimson text-base mb-2.5">⚠️ ผลไม้ที่ควรเลี่ยง</h3>
+          <ul class="text-sm text-charcoal space-y-1.5">
+            <li>• <strong>ละมุด:</strong> หลบๆ ซ่อนๆ ไม่เปิดเผย</li>
+            <li>• <strong>มังคุด:</strong> กุดด้วน ไม่ก้าวหน้า</li>
+            <li>• <strong>น้อยหน่า:</strong> มีน้อย อุปสรรคเยอะ</li>
+            <li>• <strong>ระกำ:</strong> ชอกช้ำ ระกำใจ</li>
+            <li>• <strong>พุทรา:</strong> ซา หรือเสื่อมถอย</li>
+          </ul>
+        </div>
+
+        <!-- Recommended Colors -->
+        <div class="auspicious-card rounded-xl p-5 border-t-4 border-t-gold">
+          <h3 class="font-serif font-bold text-crimson text-base mb-2.5">✨ สีผลไม้ที่เป็นมงคล</h3>
+          <p class="text-sm text-charcoal leading-relaxed mb-3">
+            ควรเน้นผลไม้ที่มีสีสันสดใสและเป็นมงคล เพื่อสื่อถึงความรุ่งเรือง โชคลาภ และความเจริญก้าวหน้า ได้แก่:
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-semibold border border-red-200">สีแดง</span>
+            <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 text-xs font-semibold border border-yellow-200">สีเหลือง</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200">สีทอง</span>
+          </div>
+        </div>
+
+        <!-- Townhome Safety -->
+        <div class="auspicious-card rounded-xl p-5 border-t-4 border-t-charcoal">
+          <h3 class="font-serif font-bold text-crimson text-base mb-2.5">🏡 พื้นที่ทาวน์โฮม / ที่จอดจำกัด</h3>
+          <ul class="text-sm text-charcoal space-y-1.5">
+            <li>• ใช้<strong>ธูปไร้ควัน</strong> หรือ<strong>ธูปไฟฟ้า</strong> แทนได้ หากเกรงใจเรื่องควันรบกวนเพื่อนบ้าน</li>
+            <li>• ใช้กระถางธูปที่มี<strong>ทรายรอง</strong> กันเถ้าถ่านปลิวฟุ้งเมื่อลมแรง</li>
+            <li>• คอยระมัดระวังเปลวเทียนไม่ให้อยู่ใกล้ผ้าคลุมโต๊ะหรือพลาสติกหน้ารถ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pt-6 border-t border-gold/30 text-xs text-muted pb-6">
+      <p class="font-serif text-crimson font-semibold text-sm mb-1">สวัสดีปีใหม่ พุทธศักราช 2570</p>
+      <p>ขอให้บ้านหลังนี้ร่มเย็นเป็นสุข เดินทางใกล้ไกลแคล้วคลาดปลอดภัย โชคดีมีชัยตลอดปีครับ</p>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-charcoal text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none translate-y-2 no-print">
+    คัดลอกบทสวดเรียบร้อยแล้ว
+  </div>
+
+  <!-- JavaScript for Checklist, LocalStorage & Copy -->
+  <script>
+    const checklistData = [
+      // House (5)
+      { id: 'h1', category: 'house', catLabel: 'ของไหว้บ้าน / เจ้าที่', label: 'ผลไม้มงคล 5 หรือ 9 อย่าง', note: 'เช่น ส้มสีทอง (โชคลาภ), กล้วยหอม (บริวาร), แอปเปิลแดง (ปลอดภัย), องุ่นแดง (เจริญงอกงาม), สับปะรด (มีโชค)' },
+      { id: 'h2', category: 'house', catLabel: 'ของไหว้บ้าน / เจ้าที่', label: 'ขนมมงคล', note: 'เช่น ขนมถ้วยฟู, ขนมเทียน, ขนมเข่ง, ทองหยิบ ทองหยอด ฝอยทอง' },
+      { id: 'h3', category: 'house', catLabel: 'ของไหว้บ้าน / เจ้าที่', label: 'อาหารคาว + ข้าวสวย 1 ถ้วย', note: 'เช่น หมูต้ม ไก่ต้ม ไข่ต้ม หรือกับข้าวที่บ้านชอบ 1–3 อย่าง' },
+      { id: 'h4', category: 'house', catLabel: 'ของไหว้บ้าน / เจ้าที่', label: 'น้ำดื่มสะอาด น้ำชา และน้ำแดง', note: 'จัดใส่แก้วใหม่สะอาดอย่างละ 1–3 แก้ว' },
+      { id: 'h5', category: 'house', catLabel: 'ของไหว้บ้าน / เจ้าที่', label: 'พวงมาลัยดอกดาวเรือง หรือดอกไม้สด', note: 'สำหรับถวายหิ้งพระและเจ้าที่' },
+      // Car (5)
+      { id: 'c1', category: 'car', catLabel: 'ของไหว้รถ / แม่ย่านาง', label: 'ผลไม้มงคล 5 อย่าง (ชุดเล็ก)', note: 'แยกจากชุดบ้าน เช่น กล้วยน้ำว้า 1 หวี, ส้ม 4 ลูก, แอปเปิล, ทับทิม, สับปะรด' },
+      { id: 'c2', category: 'car', catLabel: 'ของไหว้รถ / แม่ย่านาง', label: 'ขนมมงคล 1–3 อย่าง', note: 'เช่น ขนมเข่ง ขนมเทียน หรือขนมเปี๊ยะ' },
+      { id: 'c3', category: 'car', catLabel: 'ของไหว้รถ / แม่ย่านาง', label: 'ข้าวสวย 1 ถ้วย + น้ำเปล่า + น้ำแดง', note: 'จัดใส่แก้วสะอาดอย่างละ 1 แก้ว' },
+      { id: 'c4', category: 'car', catLabel: 'ของไหว้รถ / แม่ย่านาง', label: 'พวงมาลัย 3 ชาย หรือพวงมาลัยดาวเรือง', note: 'คล้องพวงมาลัย/กระจกมองหลัง (มอเตอร์ไซค์คล้องแฮนด์หรือกระจก)' },
+      { id: 'c5', category: 'car', catLabel: 'ของไหว้รถ / แม่ย่านาง', label: 'หมากพลู ยาสูบ (ถ้าสะดวก)', note: 'ตามธรรมเนียมโบราณใช้ 3 คำ' },
+      // Equipment (3)
+      { id: 'e1', category: 'equip', catLabel: 'อุปกรณ์ประกอบพิธี', label: 'ธูปและเทียน', note: 'ธูป 9 / 5 / 3 ดอก และเทียน 1 คู่ (ใช้ธูปไฟฟ้าแทนได้หากไม่สะดวกจุดควัน)' },
+      { id: 'e2', category: 'equip', catLabel: 'อุปกรณ์ประกอบพิธี', label: 'โต๊ะวางของไหว้ ผ้าปูสะอาด และกระถางธูป', note: 'พร้อมทรายรองกระถางธูปกันเถ้าถ่านฟุ้ง' },
+      { id: 'e3', category: 'equip', catLabel: 'อุปกรณ์ประกอบพิธี', label: 'ไฟแช็ก และแก้วน้ำ/ถาดรอง', note: 'ใช้จานกระเบื้องหรือถาดสแตนเลสที่มีในครัวได้' }
+    ];
+
+    const STORAGE_KEY = 'newyear_2570_checklist';
+    let currentFilter = 'all';
+
+    function getSavedState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const state = getSavedState();
+      container.innerHTML = '';
+
+      const filtered = currentFilter === 'all'
+        ? checklistData
+        : checklistData.filter(item => item.category === currentFilter);
+
+      filtered.forEach(item => {
+        const isChecked = !!state[item.id];
+        const row = document.createElement('label');
+        row.className = `flex items-start gap-3.5 p-3.5 sm:p-4 cursor-pointer hover:bg-ivory/80 transition ${isChecked ? 'bg-ivory/50' : ''}`;
+        row.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleItem('${item.id}')" class="mt-1 w-4 h-4 accent-crimson rounded cursor-pointer shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm sm:text-base font-medium ${isChecked ? 'line-through text-muted' : 'text-charcoal'}">${item.label}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-goldLight/80 text-crimson font-medium">${item.catLabel}</span>
+            </div>
+            <p class="text-xs text-muted mt-0.5">${item.note}</p>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      updateProgress();
+    }
+
+    function toggleItem(id) {
+      const state = getSavedState();
+      state[id] = !state[id];
+      saveState(state);
+      renderChecklist();
+    }
+
+    function filterChecklist(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === cat) {
+          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-crimson text-white transition cursor-pointer';
+        } else {
+          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-gold/40 text-charcoal hover:bg-goldLight transition cursor-pointer';
+        }
+      });
+      renderChecklist();
+    }
+
+    function updateProgress() {
+      const state = getSavedState();
+      const total = checklistData.length;
+      const done = checklistData.filter(i => state[i.id]).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progress-text').textContent = `เสร็จแล้ว ${done} / ${total} รายการ (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function resetChecklist() {
+      saveState({});
+      renderChecklist();
+      showToast('รีเซ็ตเช็กลิสต์เรียบร้อยแล้ว');
+    }
+
+    function copyText(elementId, btn) {
+      const el = document.getElementById(elementId);
+      const text = el.innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกบทสวดเรียบร้อยแล้ว');
+        const originalText = btn.textContent;
+        btn.textContent = 'คัดลอกแล้ว ✓';
+        setTimeout(() => btn.textContent = originalText, 1800);
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาเลือกข้อความแล้วคัดลอก');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
